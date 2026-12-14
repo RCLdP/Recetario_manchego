@@ -23,4 +23,18 @@
     <string name="cd_buscar">Suchen</string>
     <string name="cd_borrar_busqueda">Suche löschen</string>
     <string name="sin_resultados">Es wurden keine Rezepte gefunden, die zu diesem Namen passen.</string>
+
+    <!-- UT3 Práctica 1: Ajustes -->
+    <string name="titulo_ajustes">Einstellungen</string>
+    <string name="cd_abrir_ajustes">Einstellungen öffnen</string>
+    <string name="ajuste_tema">Design</string>
+    <string name="tema_sistema">Wie System</string>
+    <string name="tema_claro">Hell</string>
+    <string name="tema_oscuro">Dunkel</string>
+    <string name="ajuste_colores_dinamicos">Dynamische Farben</string>
+    <string name="colores_dinamicos_ayuda">Verwendet die Farben des Hintergrundbilds. Ab Android 12 verfügbar.</string>
+    <string name="ajuste_orden">Reihenfolge der Rezepte</string>
+    <string name="orden_nombre">Nach Name</string>
+    <string name="orden_tiempo">Nach Zubereitungszeit</string>
+    <string name="filtro_todas">Alle</string>
 </resources>

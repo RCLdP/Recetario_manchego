@@ -23,4 +23,18 @@
     <string name="cd_buscar">Search</string>
     <string name="cd_borrar_busqueda">Clear search</string>
     <string name="sin_resultados">No recipes found matching that name.</string>
+
+    <!-- UT3 Práctica 1: Ajustes -->
+    <string name="titulo_ajustes">Settings</string>
+    <string name="cd_abrir_ajustes">Open settings</string>
+    <string name="ajuste_tema">Theme</string>
+    <string name="tema_sistema">Same as system</string>
+    <string name="tema_claro">Light</string>
+    <string name="tema_oscuro">Dark</string>
+    <string name="ajuste_colores_dinamicos">Dynamic colors</string>
+    <string name="colores_dinamicos_ayuda">Uses the wallpaper colors. Available on Android 12 or higher.</string>
+    <string name="ajuste_orden">Recipe order</string>
+    <string name="orden_nombre">By name</string>
+    <string name="orden_tiempo">By preparation time</string>
+    <string name="filtro_todas">All</string>
 </resources>

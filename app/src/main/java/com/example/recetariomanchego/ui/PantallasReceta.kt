@@ -2,6 +2,7 @@ package com.example.recetariomanchego.ui
 
 import android.content.res.Configuration
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,7 +24,9 @@ import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -45,6 +48,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.material3.TextButton
 import com.example.recetariomanchego.R
+import com.example.recetariomanchego.data.Ajustes
+import com.example.recetariomanchego.data.CriterioOrden
+import com.example.recetariomanchego.data.Dificultad
 import com.example.recetariomanchego.data.Receta
 
 
@@ -52,8 +58,11 @@ import com.example.recetariomanchego.data.Receta
 @Composable
 fun ListaRecetasScreen(
     viewModel: RecetasViewModel,
+    ajustes: Ajustes,
     idiomaActual: String,
     onCambiarIdioma: () -> Unit,
+    onAbrirAjustes: () -> Unit,
+    onCambiarDificultad: (Dificultad?) -> Unit,
     onVerFicha: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -68,11 +77,15 @@ fun ListaRecetasScreen(
         else -> "ES"
     }
 
-    val recetasFiltradas = remember(recetas, textoBusqueda) {
-        if (textoBusqueda.isBlank()) {
-            recetas
-        } else {
-            recetas.filter { it.nombre.contains(textoBusqueda, ignoreCase = true) }
+    val recetasFiltradas = remember(recetas, textoBusqueda, ajustes.orden, ajustes.dificultad) {
+        val filtradas = recetas.filter { receta ->
+            receta.nombre.contains(textoBusqueda.trim(), ignoreCase = true) &&
+                (ajustes.dificultad == null || receta.dificultad == ajustes.dificultad)
+        }
+        // El ViewModel guarda la lista sin ordenar: el orden es una decisión de la vista
+        when (ajustes.orden) {
+            CriterioOrden.NOMBRE -> filtradas.sortedBy { it.nombre }
+            CriterioOrden.TIEMPO -> filtradas.sortedBy { it.tiempoMinutos }
         }
     }
 
@@ -85,6 +98,12 @@ fun ListaRecetasScreen(
                         Text(
                             text = idiomaActual.uppercase(),
                             style = MaterialTheme.typography.labelLarge
+                        )
+                    }
+                    IconButton(onClick = onAbrirAjustes) {
+                        Icon(
+                            imageVector = Icons.Default.Settings,
+                            contentDescription = stringResource(R.string.cd_abrir_ajustes)
                         )
                     }
                 }
@@ -121,6 +140,27 @@ fun ListaRecetasScreen(
                     }
                 }
             )
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState())
+                    .padding(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                FilterChip(
+                    selected = ajustes.dificultad == null,
+                    onClick = { onCambiarDificultad(null) },
+                    label = { Text(stringResource(R.string.filtro_todas)) }
+                )
+                Dificultad.entries.forEach { nivel ->
+                    FilterChip(
+                        selected = ajustes.dificultad == nivel,
+                        onClick = { onCambiarDificultad(nivel) },
+                        label = { Text(stringResource(nivel.etiquetaRes)) }
+                    )
+                }
+            }
 
             if (recetasFiltradas.isEmpty()) {
                 Box(
